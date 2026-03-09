@@ -1,0 +1,70 @@
+generator client {
+    provider   = "prisma-client"
+    output     = "./generated"
+    engineType = "client"
+    runtime    = "bun"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum QuestionCategory {
+    Actor
+    Athlete
+    Singer
+    Cartoon
+    Movie
+    City
+    Song
+    Country
+    Transport
+    Car
+    Food
+    Fruit
+    Animal
+    Brand
+    Sport
+    Scientists
+    Everyday
+
+    @@map("question_categories")
+}
+
+model User {
+    id        Int     @id @default(autoincrement())
+    tgId      BigInt  @unique @map("tg_id")
+    username  String?
+    firstName String  @map("first_name")
+    lastName  String? @map("last_name")
+
+    balance Int @default(0)
+    lives   Int @default(0)
+    checks  Int @default(0)
+
+    wins   Int @default(0)
+    losses Int @default(0)
+    hosts  Int @default(0)
+
+    questionCategories QuestionCategory[] @default([]) @map("question_categories")
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([wins])
+    @@map("users")
+}
+
+model Group {
+    id    Int     @id @default(autoincrement())
+    tgId  BigInt  @unique @map("tg_id")
+    title String?
+
+    hasAccess Boolean @default(false) @map("has_access")
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([hasAccess])
+    @@map("groups")
+}

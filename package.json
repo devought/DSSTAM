@@ -1,12 +1,49 @@
 {
-  "name": "telegram-bot",
-  "module": "index.ts",
-  "type": "module",
-  "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+	"name": "dsstam",
+	"module": "src/index.ts",
+	"type": "module",
+	"private": false,
+	"scripts": {
+		"start:dev": "bun --watch src/index.ts",
+		"start": "bun src/index.ts",
+		"build": "bun build src/index.ts --outdir dist --target bun",
+		"lint": "bunx eslint src/**/*.ts",
+		"lint:fix": "bunx eslint src/**/*.ts --fix",
+		"format": "bunx prettier --write \"src/**/*.ts\"",
+		"docker:up": "docker-compose up -d",
+		"docker:down": "docker-compose down",
+		"docker:restart": "docker-compose restart",
+		"docker:logs": "docker-compose logs -f",
+		"docker:build": "docker-compose up -d --build",
+		"docker:clean": "docker-compose down -v",
+		"db:generate": "bunx prisma generate",
+		"db:migrate": "bunx prisma migrate dev",
+		"db:migrate:prod": "bunx prisma migrate deploy",
+		"db:push": "bunx prisma db push",
+		"db:studio": "bunx prisma studio",
+		"db:seed": "bunx prisma db seed",
+		"db:reset": "bunx prisma migrate reset",
+		"db:sync": "bun run db:push && bun run db:generate"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@trivago/prettier-plugin-sort-imports": "^6.0.2",
+		"@types/bun": "latest",
+		"@types/pg": "^8.18.0",
+		"eslint": "^10.0.3",
+		"globals": "^17.4.0",
+		"prettier": "3.8.1",
+		"prisma": "^7.4.2",
+		"typescript-eslint": "^8.56.1"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.4.2",
+		"@prisma/client": "^7.4.2",
+		"dotenv": "^17.3.1",
+		"grammy": "^1.41.1",
+		"pg": "^8.20.0"
+	}
 }
