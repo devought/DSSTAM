@@ -95,6 +95,7 @@ export const GroupScalarFieldEnum = {
   id: 'id',
   tgId: 'tgId',
   title: 'title',
+  inviteLink: 'inviteLink',
   hasAccess: 'hasAccess',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

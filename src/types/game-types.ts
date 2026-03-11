@@ -8,6 +8,7 @@ export type GameState =
 export type Player = {
 	name: string
 	isEliminated: boolean
+	isAfk: boolean
 	hasLife: boolean
 	hasCheck: boolean
 }

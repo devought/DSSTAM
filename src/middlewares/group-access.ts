@@ -1,8 +1,8 @@
 import type { Context, NextFunction } from 'grammy'
 
-import { db } from '../shared'
+import { db } from '../database'
 
-export const isGroupHasAccess = async function (
+export const checkGroupAccess = async function (
 	ctx: Context,
 	next: NextFunction
 ) {
@@ -15,4 +15,5 @@ export const isGroupHasAccess = async function (
 	})
 
 	if (group?.hasAccess) return await next()
+	ctx.reply('Ваша группа не имеет доступ к боту')
 }

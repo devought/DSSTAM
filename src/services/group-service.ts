@@ -1,21 +1,19 @@
-import type { Context } from 'grammy'
+import { db } from '../database'
+import type { GroupData } from '../types/group-types'
 
-import { db } from '../shared'
-
-export const syncGroupData = async function (ctx: Context) {
-	if (!ctx.chat) return
-
-	const { id, title } = ctx.chat
+export const syncGroupData = async function (data: GroupData) {
+	const { tgId, title, inviteLink } = data
 
 	await db.group.upsert({
-		where: { tgId: BigInt(id) },
+		where: { tgId },
 		update: {
 			title,
-			updatedAt: new Date()
+			inviteLink
 		},
 		create: {
-			tgId: BigInt(id),
-			title
+			tgId,
+			title,
+			inviteLink
 		}
 	})
 }

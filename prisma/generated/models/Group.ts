@@ -40,6 +40,7 @@ export type GroupMinAggregateOutputType = {
   id: number | null
   tgId: bigint | null
   title: string | null
+  inviteLink: string | null
   hasAccess: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +50,7 @@ export type GroupMaxAggregateOutputType = {
   id: number | null
   tgId: bigint | null
   title: string | null
+  inviteLink: string | null
   hasAccess: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +60,7 @@ export type GroupCountAggregateOutputType = {
   id: number
   tgId: number
   title: number
+  inviteLink: number
   hasAccess: number
   createdAt: number
   updatedAt: number
@@ -79,6 +82,7 @@ export type GroupMinAggregateInputType = {
   id?: true
   tgId?: true
   title?: true
+  inviteLink?: true
   hasAccess?: true
   createdAt?: true
   updatedAt?: true
@@ -88,6 +92,7 @@ export type GroupMaxAggregateInputType = {
   id?: true
   tgId?: true
   title?: true
+  inviteLink?: true
   hasAccess?: true
   createdAt?: true
   updatedAt?: true
@@ -97,6 +102,7 @@ export type GroupCountAggregateInputType = {
   id?: true
   tgId?: true
   title?: true
+  inviteLink?: true
   hasAccess?: true
   createdAt?: true
   updatedAt?: true
@@ -193,6 +199,7 @@ export type GroupGroupByOutputType = {
   id: number
   tgId: bigint
   title: string | null
+  inviteLink: string
   hasAccess: boolean
   createdAt: Date
   updatedAt: Date
@@ -225,6 +232,7 @@ export type GroupWhereInput = {
   id?: Prisma.IntFilter<"Group"> | number
   tgId?: Prisma.BigIntFilter<"Group"> | bigint | number
   title?: Prisma.StringNullableFilter<"Group"> | string | null
+  inviteLink?: Prisma.StringFilter<"Group"> | string
   hasAccess?: Prisma.BoolFilter<"Group"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
@@ -234,6 +242,7 @@ export type GroupOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tgId?: Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  inviteLink?: Prisma.SortOrder
   hasAccess?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -246,6 +255,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.GroupWhereInput[]
   NOT?: Prisma.GroupWhereInput | Prisma.GroupWhereInput[]
   title?: Prisma.StringNullableFilter<"Group"> | string | null
+  inviteLink?: Prisma.StringFilter<"Group"> | string
   hasAccess?: Prisma.BoolFilter<"Group"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
@@ -255,6 +265,7 @@ export type GroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tgId?: Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  inviteLink?: Prisma.SortOrder
   hasAccess?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -272,6 +283,7 @@ export type GroupScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Group"> | number
   tgId?: Prisma.BigIntWithAggregatesFilter<"Group"> | bigint | number
   title?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
+  inviteLink?: Prisma.StringWithAggregatesFilter<"Group"> | string
   hasAccess?: Prisma.BoolWithAggregatesFilter<"Group"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
@@ -280,6 +292,7 @@ export type GroupScalarWhereWithAggregatesInput = {
 export type GroupCreateInput = {
   tgId: bigint | number
   title?: string | null
+  inviteLink: string
   hasAccess?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -289,6 +302,7 @@ export type GroupUncheckedCreateInput = {
   id?: number
   tgId: bigint | number
   title?: string | null
+  inviteLink: string
   hasAccess?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -297,6 +311,7 @@ export type GroupUncheckedCreateInput = {
 export type GroupUpdateInput = {
   tgId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteLink?: Prisma.StringFieldUpdateOperationsInput | string
   hasAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -306,6 +321,7 @@ export type GroupUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tgId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteLink?: Prisma.StringFieldUpdateOperationsInput | string
   hasAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -315,6 +331,7 @@ export type GroupCreateManyInput = {
   id?: number
   tgId: bigint | number
   title?: string | null
+  inviteLink: string
   hasAccess?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -323,6 +340,7 @@ export type GroupCreateManyInput = {
 export type GroupUpdateManyMutationInput = {
   tgId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteLink?: Prisma.StringFieldUpdateOperationsInput | string
   hasAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -332,6 +350,7 @@ export type GroupUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tgId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteLink?: Prisma.StringFieldUpdateOperationsInput | string
   hasAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -341,6 +360,7 @@ export type GroupCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tgId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  inviteLink?: Prisma.SortOrder
   hasAccess?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -355,6 +375,7 @@ export type GroupMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tgId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  inviteLink?: Prisma.SortOrder
   hasAccess?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -364,6 +385,7 @@ export type GroupMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tgId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  inviteLink?: Prisma.SortOrder
   hasAccess?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -384,6 +406,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   tgId?: boolean
   title?: boolean
+  inviteLink?: boolean
   hasAccess?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -393,6 +416,7 @@ export type GroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   tgId?: boolean
   title?: boolean
+  inviteLink?: boolean
   hasAccess?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -402,6 +426,7 @@ export type GroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   tgId?: boolean
   title?: boolean
+  inviteLink?: boolean
   hasAccess?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -411,12 +436,13 @@ export type GroupSelectScalar = {
   id?: boolean
   tgId?: boolean
   title?: boolean
+  inviteLink?: boolean
   hasAccess?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tgId" | "title" | "hasAccess" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
+export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tgId" | "title" | "inviteLink" | "hasAccess" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
 
 export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Group"
@@ -425,6 +451,7 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: number
     tgId: bigint
     title: string | null
+    inviteLink: string
     hasAccess: boolean
     createdAt: Date
     updatedAt: Date
@@ -854,6 +881,7 @@ export interface GroupFieldRefs {
   readonly id: Prisma.FieldRef<"Group", 'Int'>
   readonly tgId: Prisma.FieldRef<"Group", 'BigInt'>
   readonly title: Prisma.FieldRef<"Group", 'String'>
+  readonly inviteLink: Prisma.FieldRef<"Group", 'String'>
   readonly hasAccess: Prisma.FieldRef<"Group", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Group", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Group", 'DateTime'>

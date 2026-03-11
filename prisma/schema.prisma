@@ -60,7 +60,8 @@ model Group {
     tgId  BigInt  @unique @map("tg_id")
     title String?
 
-    hasAccess Boolean @default(false) @map("has_access")
+    inviteLink String  @map("invite_link")
+    hasAccess  Boolean @default(false) @map("has_access")
 
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt @map("updated_at")
